@@ -15,7 +15,8 @@ behavior or a named constraint.
 
 User gates apply to open product/architecture/scope decisions, irreversible or
 production actions, migrations with material risk and other concrete material
-risk. Audit findings that contain none of these may proceed under the approved
+risk, except an action that `../SKILL.md` §"Standing authorization" covers.
+Audit findings that contain none of these may proceed under the approved
 plan; audit must still finish before writing. Combining reports never bypasses a
 required user gate.
 
@@ -37,7 +38,7 @@ material divergences and concrete out-of-scope known issues.
 
 - [ ] Every blocker resolved or explicitly waived by the PO.
 - [ ] Every open decision answered before dependent work.
-- [ ] Risky migration/dependency/production action explicitly approved.
+- [ ] Risky migration/dependency/production action explicitly approved, or covered by `../SKILL.md` §"Standing authorization".
 - [ ] Material divergence recorded in the correct canonical artifact.
 
 ### Core behavior

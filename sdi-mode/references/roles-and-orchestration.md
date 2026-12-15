@@ -48,9 +48,10 @@ code, migration, production action or other gated change.
    its paper-trail artifacts. A non-obvious choice returns to the PO.
 
 CP1 audit and CP5 housekeeping responsibilities remain mandatory, but their
-reports need not be standalone checkpoints. A user gate is required for an open
-product/architecture/scope decision, irreversible action, production action or
-material risk. The final live smoke remains user-run when the plan requires it.
+reports need not be standalone checkpoints. User gates are those of
+[`stop-and-review-patterns.md`](stop-and-review-patterns.md), within
+[`../SKILL.md`](../SKILL.md) §"Standing authorization". The final live smoke
+remains user-run when the plan requires it.
 
 ## Worktree and merge rules
 

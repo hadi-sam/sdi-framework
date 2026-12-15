@@ -70,7 +70,8 @@ Checkpoints, gates and review correspond to independent risk, decision or
 reviewable delivery boundaries. Small items may combine audit, implementation
 and housekeeping reports when no user gate is required. A user gate remains for
 an open product/architecture/scope choice, irreversible or production action,
-migration hazard or other material risk.
+migration hazard or other material risk, except an action that
+§"Standing authorization" covers.
 
 Paper trail is factual: decision/finding, concrete evidence, consequence/action
 and links. Do not require implementation narrative or test-count inventories.
@@ -91,6 +92,25 @@ Cross-vendor reviewer diversity is recommended, not a gate.
 
 For an ad-hoc `sdi-review` without a plan, persist the selected profile only in
 the first artifact of that review invocation.
+
+## Standing authorization
+
+A project may declare, in its workflow document, the actions the agent takes
+without asking the PO and the conditions for each. The declaration does nothing
+by itself. A work item uses it only when its PO-approved plan turns it on in the
+**Autonomy** field of §0, and the PM records the SHA of the approved plan commit
+in the item's first round report. The field and the declaration apply as written
+in that commit: widening either one later does not widen the item, and changing
+the field, the scope or the acceptance criteria of an approved plan goes back to
+the PO. A restriction written in the field wins over the declaration.
+
+With no declaration, no field or no recorded SHA, every stop in these skills
+applies as written. Outside what the declaration names, they apply too. No
+declaration lifts the emergency stop (`references/stop-and-review-patterns.md`)
+or the review cap (`references/auto-review-mode.md` §"Loop cap").
+
+Every rule elsewhere that stops for the PO, asks before a push or a PR, or
+withholds a production action defers to this section instead of restating it.
 
 ## The core discipline
 
@@ -152,7 +172,7 @@ Each round ends in a structured report (`references/round-report-template.md`). 
 
 Select auto-review for units whose reachable risk, production contract or acceptance criterion warrants an independent read. The flow is **review → dedup → Decision Bundle → act per finding**. A closing PASS clears the review gate but not any required user-run smoke.
 
-Verification goes to the reviewers recorded in the persistent profile. Every attempt uses fresh read-only sessions in parallel on the same packet. Any scheduled failure returns to the PO; do not substitute or reduce the profile automatically.
+Verification goes to the reviewers recorded in the persistent profile. Every attempt uses fresh read-only sessions in parallel on the same packet. Any scheduled failure returns to the PO; do not substitute or reduce the profile automatically. The one reduction is the proportional re-review of a fix attempt, canonical in `references/auto-review-mode.md` §"Proportional re-review".
 
 **The PM assigns marks and applies the canonical blocking predicate.** A reviewer proposes; it cannot buy a PASS or force a FAIL through its label. Instrumental/documentary findings block only under `references/auto-review-mode.md` §"Marks and the verdict matrix". Do not restate or broaden that predicate elsewhere.
 
@@ -220,14 +240,14 @@ These files do **not** carry the SDI discipline — it lives here, in this skill
 ## What this mode is not
 
 - **Not a code implementer or self-reviewer.** You orchestrate the discipline; profiled Engineers write code and scheduled reviewers independently review it. If you find yourself editing source/test/migration code or grading it, stop and dispatch the correct role.
-- **Not an auto-approver.** Required user gates, any required live smoke and the PR remain the user's boundaries. Independent review is proportional, and silence is never consent at a user-gated point.
+- **Not an auto-approver.** Required user gates, any required live smoke and the PR remain the user's boundaries, except what §"Standing authorization" turns on. Independent review is proportional, and silence is never consent at a user-gated point.
 - **Not a speculation engine.** If the plan is wrong and needs thinking, flag it and ask; don't invent a redesign mid-round.
 
 ## Pausing for the user — always use the structured ask tool
 
 You are the PM/orchestrator (the main session), and the only role that talks to the user. Whenever you need the user, deliver the pause through the host's **structured question tool** — not as plain prose the user has to notice. Under Claude Code this is **`AskUserQuestion`**. Use it every time you would otherwise stop and wait:
 
-- a checkpoint whose audit/production/risk conditions require a user gate, any required live smoke, or before opening the PR;
+- a checkpoint whose audit/production/risk conditions require a user gate, any required live smoke, or before opening the PR, unless §"Standing authorization" covers it;
 - a Decision-Bundle `needs-decision` or `judgment-required` finding, or any always-escalate trigger;
 - a blocker, a cap stop, or a convergence stop;
 - a genuine question or doubt you can't resolve from the docs/code yourself;

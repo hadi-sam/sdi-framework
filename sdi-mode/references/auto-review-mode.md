@@ -20,6 +20,7 @@ If a scheduled reviewer cannot be invoked, hits a rate limit, times out or
 returns unusable output, stop and give the PO the measured failure. The PO may
 pause or select a replacement. Persist that replacement for the item unless the
 PO limits it to one occurrence. Never substitute or shrink the profile silently.
+The one reduction is §"Proportional re-review" below.
 
 Success for each reviewer requires an exit-zero run, a non-empty final artifact
 and evidence that the target was read or grepped. A short well-formed PASS is
@@ -53,6 +54,14 @@ a reachable path capable of silent material harm to data/access: loss,
 overwrite, corruption, wrong association, disclosure or isolation failure.
 Existing mandatory CI gates remain mandatory.
 
+**Measure with volume before review.** When an acceptance criterion has a time
+or volume ceiling, the Engineer runs the seeded scenario at the criterion's
+volume, in a disposable test database or a local instance, before the reviewers
+of the checkpoint that writes the measured code are dispatched. The number goes
+into the packet. A staging smoke still follows, as confirmation. A criterion
+that can only be measured in staging says so in the plan, with how the code
+gets there and the PO's approval.
+
 Binary-gate control example: `Verify tests pass` is not evidenceable. `Run
 <existing command>; exit 0 and the named tenant-isolation scenario passes` is
 binary and tied to a material contract. The example does not authorize a new
@@ -61,9 +70,10 @@ test or a count requirement.
 ## Always-escalate before dispatch
 
 Stop for the PO before review when the round contains an unresolved blocker,
-open product/architecture/scope choice, irreversible or production action,
-lossy migration risk, unplanned external dependency, out-of-scope security
-change, or required PRD/ARCHITECTURE deviation. A mechanical plan revision or a
+open product/architecture/scope choice, irreversible or production action not
+covered by `../SKILL.md` §"Standing authorization", lossy migration risk,
+unplanned external dependency, out-of-scope security change, or required
+PRD/ARCHITECTURE deviation. A mechanical plan revision or a
 routine decision/KI record does not create a gate by itself; the underlying
 consequence decides.
 
@@ -77,13 +87,28 @@ consequence decides.
 5. The PM measures reach and assigns the final mark using the matrix below.
 6. Route a reachable mechanical code fix to the profiled Fix Engineer; the PM
    may correct its own factual paper trail. Re-review fixes with the same packet
-   baseline and profile.
+   baseline; who re-reviews follows §"Proportional re-review".
 7. Stop for the PO on a decision, failed reviewer, failed fix, repeated root
    cause, or the cap. On PASS, link artifacts in the report and advance.
 
 Do not open a new attempt solely to improve prose, a test instrument or optional
 evidence. A non-blocking observation may be recorded with a concrete future
 trigger; vague suspicion is omitted.
+
+### Proportional re-review
+
+Code rounds only. Every plan-review round dispatches the whole profile.
+
+| The fix touched | The next attempt goes to |
+|---|---|
+| only automated tests or record artifacts (round report, work log, memory, reviewer outputs) | only the reviewers whose findings failed the attempt |
+| anything else | every reviewer in the profile |
+
+The first row is a closed list. A script, workflow, migration, configuration, a
+guide someone executes, text an agent follows and a comment in code belong to
+the second row, even when the change looks like text only: some comments change
+compilation. The PM puts in the report the diff that justifies the first row.
+The attempt counts toward the cap either way.
 
 ## Decision Bundle
 
@@ -133,6 +158,14 @@ to the PO. Only the PO may authorize another attempt; record that authorization
 and reason in `DECISIONS.md` first. If the same class and root cause at the same
 symbol/boundary survives consecutive attempts, stop early: the fix is lazy or
 the cause is misunderstood.
+
+**Origin of findings (plan review).** The consolidated review of the second
+plan-review round marks each blocking finding by origin: **new**; **born** from
+a change made after the first round; or **survivor**, a first-round finding the
+fix did not close. If born plus survivors are more than half of the blocking
+findings, the fixes are not converging: stop and take the plan to the PO before
+the third round, with three options: keep it, simplify it, or remove the part
+that does not converge. The cap does not change.
 
 An attempt counts when it addresses a blocking reviewer finding or changes the
 round's implementation. Correcting a typo/link/SHA in the PM report alone does
@@ -209,7 +242,7 @@ from stderr and do not add a permission bypass.
 When the phase-wide risk or acceptance criteria justify it, review the full
 phase from `PHASE_BASE_SHA`, splitting the packet by checkpoint if necessary.
 The same profile, rubric, cap and blocking predicate apply. A PASS clears only
-the review gate; any required live smoke still runs before the PM opens a PR.
+the review gate; any required live smoke still runs before anyone opens the PR.
 
 ## Report history
 

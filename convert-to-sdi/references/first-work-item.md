@@ -122,7 +122,7 @@ To start, paste:
 > - Open questions for me
 > - Aligned / no action items
 >
-> After the audit, propose the first deliverable and stop for review.
+> After the audit, follow `sdi-mode` Step 2: stop only if it leaves a blocker, an open decision or another required user gate; otherwise record it and start the first deliverable.
 ```
 
 When generating the user-facing kickoff, drop the line that doesn't match their tool. If they haven't said which tool, leave both lines so they can pick, or ask before generating.
