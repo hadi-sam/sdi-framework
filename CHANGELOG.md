@@ -7,6 +7,13 @@ O registro existe para que nenhuma regra suma em silêncio: quem procurar por el
 onde foi parar. Mudança que só reescreve ou move uma regra para a seção canônica não entra — entra
 o que deixou de existir, e o que foi absorvido por outra seção com a origem nomeada.
 
+## 2026-12-15 — `ajuste-do-framework-sdi`
+
+- 2026-12-15 · `sdi-mode/SKILL.md`, `stop-and-review-patterns.md`, `auto-review-mode.md`, `roles-and-orchestration.md`, kickoff templates, plan templates e `README.md` · parada incondicional para o PO antes de PR e de ação irreversível ou de produção · passa a valer salvo o que a seção canônica `sdi-mode/SKILL.md` §"Standing authorization" liga, quando o projeto declara e o plano aprovado tem o campo Autonomy
+- 2026-12-15 · `sdi-mode/references/roles-and-orchestration.md` · lista própria das condições de user gate no §"The per-round cycle" · duplicação: absorvida por `stop-and-review-patterns.md`, com a exceção de `sdi-mode/SKILL.md` §"Standing authorization"
+- 2026-12-15 · `sdi-mode/references/auto-review-mode.md` §"The loop" passo 6 e `sdi-mode/SKILL.md` Step 4.5 · re-revisão de toda tentativa de correção pelo perfil inteiro · substituída por `auto-review-mode.md` §"Proportional re-review", só em rodada de código; rodada de plano continua com o perfil inteiro
+- 2026-12-15 · `sdi-review/SKILL.md` passos 3 e 4 e `plan-review-protocol.md` §"Iteration" · avanço automático para a 3ª rodada de plano quando só houve correção óbvia · condicionado à regra da origem dos achados em `auto-review-mode.md` §"Loop cap"; o teto não muda
+
 ## 2026-09-12 — `sdi-proportionality`
 
 - 2026-09-12 · `sdi-mode/SKILL.md` e referências de execução · roster/modelos fixos, Engineer obrigatório de um vendor e fallback automático · substituídos pelo perfil persistente definido pelo PO, vendor/model-agnostic

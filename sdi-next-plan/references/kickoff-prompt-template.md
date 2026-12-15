@@ -30,7 +30,7 @@ Then audit the plan against the actual repo state. Produce an audit report cover
 
 Read the work-item operating profile in plan §0. If a function to dispatch is pending, ask me once before its first dispatch and persist my answer. Do not choose a model, effort, vendor, replacement or reviewer quantity yourself.
 
-After the audit, stop only if there is an open product/architecture/scope decision, irreversible or production action, migration hazard, or other material risk. Otherwise implement the smallest sufficient change and use only evidence justified by the changed flow, an approved acceptance criterion or an existing mandatory gate.
+After the audit, stop only if there is an open product/architecture/scope decision, irreversible or production action, migration hazard, or other material risk that the plan's Autonomy field does not cover under the project's standing authorization. Otherwise implement the smallest sufficient change and use only evidence justified by the changed flow, an approved acceptance criterion or an existing mandatory gate.
 ```
 
 The prompt is short because the SDI discipline (8-step loop, audit-first, stop-and-review, DECISIONS, memory, document precedence, tone) is loaded by the `sdi-mode` skill or custom mode. The kickoff just signals "we're starting this work item — proceed with audit".

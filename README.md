@@ -98,7 +98,7 @@ After `mvp-architect` or `convert-to-sdi`, a project typically has, under `docs/
 ## What SDI Is Not
 
 - **Not a code reviewer.** `sdi-mode` is the PM/orchestrator; profiled Engineers author code and profiled reviewers independently assess it when justified.
-- **Not an auto-approver.** Open decisions, irreversible/production actions and material risks remain user-gated. Review PASS never substitutes for a required live smoke or PR approval.
+- **Not an auto-approver.** Open decisions, irreversible/production actions and material risks remain user-gated, except the actions a project declares and an approved plan turns on ([`sdi-mode/SKILL.md`](sdi-mode/SKILL.md) §"Standing authorization"). Review PASS never substitutes for a required live smoke or PR approval.
 - **Not a refactor agent.** `convert-to-sdi` documents reality; it never edits source.
 - **Not scope-from-scratch for in-flight projects.** Use `sdi-next-plan`.
 - **Not bureaucracy.** Friction should earn its keep by improving clarity, quality, or auditability.

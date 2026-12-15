@@ -41,6 +41,15 @@ rate limit or unusable output returns to the PO for pause or explicit replacemen
 persist the replacement unless the PO limits it to one occurrence. Independent
 cross-vendor reviewers are recommended, not a gate.
 
+### Autonomy
+
+- **Autonomy:** none
+
+The PO sets this at approval. `none` keeps every stop. `project default` turns
+on the standing authorization the project declares in its workflow document;
+restrictions written here win. It applies as written in the approved commit
+(`sdi-mode` §"Standing authorization").
+
 ## 1. Scope
 
 [What this phase produces — 2-3 sentences max.]
@@ -112,6 +121,8 @@ Omit this section when the change creates no material observability need.
 Phase N is done when:
 
 > **Criterion format:** each criterion is ONE LINE — `<N>. Per §X.Y, <testable invariant>`. Commands, queries, fixtures and escalation trees live in §8, in §11 phase-specific gates, or in the section that defines the invariant.
+>
+> **Criterion with a number:** it states, on its line or in the §8 entry it points to, the scenario, where it is measured, how many repetitions, whether the first (cold) call counts, and the margin. Within the margin the PM closes it and records the number; outside it, the PO decides. There is no default margin: without a written margin it is zero.
 
 1. [Testable criterion]
 2. ...
@@ -168,7 +179,7 @@ One line per divergence, no restatement of the docs it diverges from.
 > 2. [Second — Checkpoint 1 audit findings]
 > 3. [Third — narrow confirmation question about conventions]
 >
-> If one of these raises a product/architecture/scope decision, irreversible action, production action or material risk, stop for the PO before dependent work."
+> If one of these raises a product/architecture/scope decision, irreversible action, production action or material risk that §0 Autonomy does not cover, stop for the PO before dependent work."
 ```
 
 ## Writing tips
