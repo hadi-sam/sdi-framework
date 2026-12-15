@@ -100,7 +100,7 @@ After writing the findings-first report (above format):
 
 1. Save to `docs/reviews/plan-review-NN.md`.
 2. Surface the report to the user in the conversation — don't make them open the file to read it. Lead with: "Saved to `docs/reviews/plan-review-NN.md`. Findings: N. Bottom line: SHIP/FIX-THEN-SHIP/RETHINK/BLOCK. Top issues: [the 2-3 most material]."
-3. Wait for user direction — accept findings, revise plan, request second pass.
+3. If the loop in `../SKILL.md` stops (step 4 or 5), wait for user direction — accept findings, revise plan, request another round; otherwise the loop continues.
 
 ## Iteration (the loop's later rounds)
 

@@ -16,7 +16,7 @@ Don't audit when — and only when — **the phase was already audited in this s
 
 ## The audit report format
 
-Deliver the audit as a single response. The user reads it, resolves issues, then gives you the go-ahead to proceed (or to revise the plan first).
+Deliver the audit as a single response. Whether you then stop for the user or record the resolved audit and proceed follows `../SKILL.md` Step 2.
 
 ```markdown
 ## Phase N audit — [plan revision number]
@@ -151,12 +151,12 @@ Each audit finding goes in one bucket:
 
 ## After the audit
 
-Once the user resolves the blockers and open questions:
+Once no blocker or open question remains:
 
 1. Update the plan with a **revision note** at the top (`r2`, `r3`) summarizing the audit resolutions. See `revision-notes-format.md`.
 2. Add relevant entries to `DECISIONS.md`.
 3. Add/update `KNOWN_ISSUES.md` for any concrete out-of-scope bugs, security gaps, or tech debt found during the audit.
 4. Propose updates to `AGENTS.md` / `CLAUDE.md` for any project-specific conventions the audit surfaced; if both exist, keep them in sync.
-5. Propose the first concrete deliverable and stop for review (see `stop-and-review-patterns.md`).
+5. Define the first concrete deliverable; stop before writing it only as `../SKILL.md` Step 3 says (see `stop-and-review-patterns.md`).
 
 Don't skip the revision note. Later, someone will read the plan; they need to know it was audited and adjusted.
